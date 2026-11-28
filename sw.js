@@ -1,4 +1,4 @@
-const CACHE_NAME = "pace-calc-v2";
+const CACHE_NAME = "pace-calc-v3";
 const FILES_TO_CACHE = [
     "./",
     "./index.html",

@@ -16,7 +16,7 @@
     <br>
     <br>
     <div id="error" style="color: red;"></div>
-    <div id="results" style="white-space: pre-line;"></div>
+    <div id="results" style="white-space: pre-line; font-size: 22px; line-height: 1.4;"></div>
     </div>
 
     <script>
@@ -90,7 +90,7 @@ if ("serviceWorker" in navigator) {
             results.push(resultWithDistance);
         }
 
-        document.getElementById("results").textContent = results.join("\n\n");
+        document.getElementById("results").textContent = results.join("\n");
 
        }
 
