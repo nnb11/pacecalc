@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Калькулятор отсечек темпа</title>
+    <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+    <div style="max-width: 480px; margin: 0 auto;">
+    <h1>Калькулятор темпа</h1>
+    <input type="text" oninput="formatPace()" style="width: 100%; font-size: 18px; padding: 12px; box-sizing: border-box;" inputmode="numeric" onkeydown="if (event.key === 'Enter') calculatePace()" id="pace" placeholder="Введи темп цифрами. Например 4:30">
+    <button style="width: 100%; font-size: 18px; padding: 12px; margin-top: 10px;" onclick="calculatePace()">Показать отсечки</button>
+    <br>
+    <br>
+    <div id="error" style="color: red;"></div>
+    <div id="results" style="white-space: pre-line;"></div>
+    </div>
+
+    <script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+}
+        function formatPace(){
+        let pace = document.getElementById("pace").value;  
+        pace = pace.replace(/\D/g, "");
+        let minutes = pace.slice(0, -2);
+        let seconds = pace.slice(-2);
+        
+        if (pace.length > 2) pace = minutes + ":" + seconds;
+
+        document.getElementById("pace").value = pace; 
+        }
+
+        function calculatePace(){
+        document.getElementById("error").textContent = "";
+        document.getElementById("results").textContent = "";
+        let pace = document.getElementById("pace").value;
+        let parts = pace.split(":");
+
+        if (parts.length !== 2) {
+    document.getElementById("error").textContent = "Ошибка. Введи минимум 3 цифры, например 430";
+    return;
+}
+
+        if (parts[0] === "") {
+    document.getElementById("error").textContent = "Ошибка. Введи правильные минуты";
+    return;
+}
+
+        if (parts[1] === "") {
+    document.getElementById("error").textContent = "Ошибка. Введи правильные секунды";
+    return;
+}
+        let minutes = Number(parts[0]);
+        let seconds = Number(parts[1]);
+
+        if (Number.isNaN(minutes) || Number.isNaN(seconds)) {
+   document.getElementById("error").textContent = "Ошибка. Введи правильный темп";
+   return;
+}
+        if (!Number.isInteger(minutes) || !Number.isInteger(seconds)) {
+   document.getElementById("error").textContent = "Ошибка. Введи правильный темп";
+   return;
+}
+
+        if (seconds < 0 || seconds > 59) {
+    document.getElementById("error").textContent = "Ошибка. Введи правильные секунды";
+    return;
+}
+
+        if (minutes <= 0) {
+    document.getElementById("error").textContent = "Ошибка. Введи правильные минуты";
+    return;
+}
+        let totalSeconds = minutes * 60 + seconds
+
+        let results = [];
+        for (let i = 1; i <= 9; i++) {
+            let time = Math.round(totalSeconds / 10*i);
+            let timeMin = Math.floor(time / 60);
+            let timeSec = time % 60;
+            let timeSec_str = String(timeSec);
+            let result_str = timeSec_str.padStart(2, "0");
+            let result_fin = timeMin + ":" + result_str;
+            let distance = i*100
+            let resultWithDistance = distance + " м - " + result_fin;
+            results.push(resultWithDistance);
+        }
+
+        document.getElementById("results").textContent = results.join("\n\n");
+
+       }
+
+    </script>
+</body>
+</html>
