@@ -1,4 +1,5 @@
-const CACHE_NAME = "pace-calc-v3";
+const CACHE_NAME = "pace-calc-v4";
+
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
@@ -6,10 +7,13 @@ const FILES_TO_CACHE = [
     "./icon-192.png",
     "./icon-512.png"
 ];
+
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME).then(cache =>
-            cache.addAll(FILES_TO_CACHE)
+            cache.addAll(
+                FILES_TO_CACHE.map(file => new Request(file, { cache: "reload" }))
+            )
         ).then(() => self.skipWaiting())
     );
 });
